@@ -1,0 +1,30 @@
+name: test-arena
+hosts:
+  - name: debian-12-x86-64
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: ubuntu
+    flavor: standard.medium
+  - name: kali-linux-redteam-workstation
+    base_box:
+      image: Kali-Linux-RedTeam-Workstation
+      mgmt_user: ubuntu
+    flavor: standard.medium
+routers:
+  []
+networks:
+  - name: net-1
+    cidr: 10.10.1.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: debian-12-x86-64
+    network: net-1
+    ip: 10.10.1.10
+  - host: kali-linux-redteam-workstation
+    network: net-1
+    ip: 10.10.1.11
+router_mappings:
+  []
+groups:
+  []
